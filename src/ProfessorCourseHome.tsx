@@ -14,13 +14,23 @@ const experiences = [
   { period: "2026 — atual", title: "Técnico Bancário — TI", place: "CAIXA" },
 ];
 
-const sectionLinks = [
-  ["sobre", "Apresentação"],
-  ["ensino", "Disciplinas"],
-  ["materiais", "Materiais"],
-  ["trajetoria", "Experiência"],
-  ["formacao", "Formação"],
-  ["contato", "Contato"],
+const menuGroups = [
+  {
+    label: "Perfil",
+    items: [
+      ["sobre", "Apresentação"],
+      ["trajetoria", "Experiência profissional"],
+      ["formacao", "Formação acadêmica"],
+      ["contato", "Contato e perfis"],
+    ],
+  },
+  {
+    label: "Disciplinas",
+    items: [
+      ["ensino", "Disciplinas ministradas"],
+      ["materiais", "Materiais de ensino"],
+    ],
+  },
 ];
 
 export default function ProfessorCourseHome() {
@@ -29,19 +39,31 @@ export default function ProfessorCourseHome() {
       <header className="course-header">
         <div className="course-header-inner">
           <a href="#topo" className="course-brand">Matheus Rosa <span>Perfil docente</span></a>
-          <nav aria-label="Navegação principal">
-            <a href="#sobre">Perfil</a>
-            <a href="#ensino">Disciplinas</a>
-            <a href="#materiais">Materiais</a>
-            <a href="#trajetoria">Experiência</a>
-          </nav>
+          <details className="course-header-toc">
+            <summary>On this page</summary>
+            <nav className="course-header-toc-panel" aria-label="On this page">
+              {menuGroups.map(({ label, items }) => (
+                <div className="course-header-toc-group" key={label}>
+                  <p>{label}</p>
+                  {items.map(([id, title]) => <a href={`#${id}`} key={id}>{title}</a>)}
+                </div>
+              ))}
+            </nav>
+          </details>
         </div>
       </header>
 
       <div className="course-shell">
-        <aside className="course-sidebar" aria-label="Navegação do perfil">
-          <p className="course-side-title">Perfil docente</p>
-          {sectionLinks.map(([id, label]) => <a href={`#${id}`} key={id}>{label}</a>)}
+        <aside className="course-sidebar" aria-label="Navegação principal">
+          <p className="course-side-title">Navegação</p>
+          {menuGroups.map(({ label, items }) => (
+            <details className="course-sidebar-group" key={label} open>
+              <summary>{label}</summary>
+              <nav className="course-sidebar-items" aria-label={label}>
+                {items.map(([id, title]) => <a href={`#${id}`} key={id}>{title}</a>)}
+              </nav>
+            </details>
+          ))}
         </aside>
 
         <main className="course-content" id="conteudo">
@@ -97,9 +119,14 @@ export default function ProfessorCourseHome() {
           </section>
         </main>
 
-        <aside className="course-outline" aria-label="Nesta página">
-          <p>Nesta página</p>
-          {sectionLinks.map(([id, label]) => <a href={`#${id}`} key={id}>{label}</a>)}
+        <aside className="course-outline" aria-label="On this page">
+          <p className="course-outline-title">On this page</p>
+          {menuGroups.map(({ label, items }) => (
+            <div className="course-outline-group" key={label}>
+              <p>{label}</p>
+              {items.map(([id, title]) => <a href={`#${id}`} key={id}>{title}</a>)}
+            </div>
+          ))}
         </aside>
       </div>
 
