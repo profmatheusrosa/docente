@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./ProfessorCourseHome.css";
 
 const disciplines = [
@@ -34,10 +35,23 @@ const menuGroups = [
 ];
 
 export default function ProfessorCourseHome() {
+  const [isNavigationOpen, setIsNavigationOpen] = useState(false);
+
   return (
     <div className="course-profile" id="topo">
       <header className="course-header">
         <div className="course-header-inner">
+          <button
+            className="course-menu-toggle"
+            type="button"
+            aria-controls="course-sidebar"
+            aria-expanded={isNavigationOpen}
+            aria-label={isNavigationOpen ? "Fechar menu principal" : "Abrir menu principal"}
+            onClick={() => setIsNavigationOpen((open) => !open)}
+          >
+            <span aria-hidden="true">☰</span>
+            <span>{isNavigationOpen ? "Fechar" : "Menu"}</span>
+          </button>
           <a href="#topo" className="course-brand">Matheus Rosa <span>Perfil docente</span></a>
           <details className="course-header-toc">
             <summary>On this page</summary>
@@ -54,13 +68,17 @@ export default function ProfessorCourseHome() {
       </header>
 
       <div className="course-shell">
-        <aside className="course-sidebar" aria-label="Navegação principal">
+        <aside
+          className={`course-sidebar${isNavigationOpen ? " is-open" : ""}`}
+          id="course-sidebar"
+          aria-label="Navegação principal"
+        >
           <p className="course-side-title">Navegação</p>
           {menuGroups.map(({ label, items }) => (
             <details className="course-sidebar-group" key={label} open>
               <summary>{label}</summary>
               <nav className="course-sidebar-items" aria-label={label}>
-                {items.map(([id, title]) => <a href={`#${id}`} key={id}>{title}</a>)}
+                {items.map(([id, title]) => <a href={`#${id}`} key={id} onClick={() => setIsNavigationOpen(false)}>{title}</a>)}
               </nav>
             </details>
           ))}
