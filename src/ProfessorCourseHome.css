@@ -207,6 +207,16 @@
 .course-resource-card strong { font-size: 13px; font-weight: 650; }
 .course-resource-card > span:not(.course-resource-arrow) { color: var(--vp-muted); font-size: 12px; line-height: 1.45; }
 .course-resource-arrow { position: absolute; top: 13px; right: 13px; color: var(--vp-brand); font-size: 15px; }
+.course-project-grid { display: grid; gap: 12px; margin-top: 17px; }
+.course-project-card { padding: 16px 18px; border: 1px solid var(--vp-line); border-radius: 7px; background: var(--vp-bg); }
+.course-project-card > .course-project-meta { margin: 0 0 5px; color: var(--vp-brand); font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.course-project-card h3 { margin: 0 0 3px; color: #2c2c32; font-size: 16px; font-weight: 620; line-height: 1.4; }
+.course-project-card > .course-project-place { margin: 0 0 9px; color: var(--vp-muted); font-size: 12px; }
+.course-project-card > p:last-of-type { margin-bottom: 0; }
+.course-project-links { display: flex; flex-wrap: wrap; gap: 5px 12px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--vp-line); font-size: 12px; }
+.course-project-links > span { flex-basis: 100%; color: var(--vp-muted); font-size: 11px; }
+.course-project-links > a { text-decoration: none; }
+.course-project-links > a:hover { text-decoration: underline; }
 .course-experience-list,
 .course-education-list { margin: 0; }
 .course-experience-list > div,

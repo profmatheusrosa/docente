@@ -1,7 +1,7 @@
 import { useEffect, useState, type MouseEvent } from "react";
 import "./ProfessorCourseHome.css";
 
-type View = "perfil" | "disciplinas";
+type View = "perfil" | "disciplinas" | "extensao";
 type MenuItem = readonly [id: string, title: string];
 
 const disciplines = [
@@ -25,6 +25,15 @@ const ltp1Resources = [
   { title: "Exercícios", detail: "12 listas, da entrada e saída a interfaces", href: "https://github.com/profmatheusrosa/ETB-LTP1/tree/main/exercicios" },
   { title: "Projetos práticos", detail: "Propostas A1, A2 e A3 com complexidade progressiva", href: "https://github.com/profmatheusrosa/ETB-LTP1/tree/main/projetos" },
   { title: "Repositório da disciplina", detail: "Orientações e conteúdos publicados no GitHub", href: "https://github.com/profmatheusrosa/ETB-LTP1" },
+];
+
+const communityInitiatives = [
+  { period: "2012", category: "Voluntariado · Inclusão digital", title: "Projeto de Inclusão Digital", place: "Departamento de Educação", detail: "Ensino de competências práticas de informática, incluindo edição de texto, navegação na internet, e-mail e mensagens instantâneas." },
+  { period: "2010", category: "Serviço comunitário · Inclusão digital", title: "Transiarte", place: "Escola Regional", detail: "Atividades de informática prática, incluindo uso de e-mail e edição de vídeo, abordando temas sociais." },
+];
+
+const academicProjects = [
+  { period: "2012", category: "Projeto acadêmico · Jornal universitário", title: "Campus Online", place: "Universidade de Brasília", detail: "Colaboração na implementação de funcionalidades e na gestão de conteúdo do site; administração do sistema de gerenciamento de conteúdo Joomla." },
 ];
 
 const experiences = [
@@ -54,12 +63,22 @@ const menuGroups: { label: string; view: View; items: MenuItem[] }[] = [
       ["materiais", "Materiais de ensino"],
     ],
   },
+  {
+    label: "Extensão e voluntariado",
+    view: "extensao",
+    items: [
+      ["projetos", "Visão geral"],
+      ["voluntariado", "Voluntariado e serviço comunitário"],
+      ["projetos-academicos", "Projetos acadêmicos"],
+    ],
+  },
 ];
 
 function viewForHash(hash: string): View {
-  return ["disciplinas", "ensino", "materiais"].includes(hash.replace(/^#/, ""))
-    ? "disciplinas"
-    : "perfil";
+  const id = hash.replace(/^#/, "");
+  if (["disciplinas", "ensino", "materiais"].includes(id)) return "disciplinas";
+  if (["projetos", "voluntariado", "projetos-academicos"].includes(id)) return "extensao";
+  return "perfil";
 }
 
 export default function ProfessorCourseHome() {
@@ -203,7 +222,7 @@ export default function ProfessorCourseHome() {
                 </ul>
               </section>
             </>
-          ) : (
+          ) : activeView === "disciplinas" ? (
             <>
               <header className="course-page-title" id="disciplinas">
                 <p>ENSINO · ESCOLA TÉCNICA DE BRASÍLIA</p>
@@ -243,6 +262,49 @@ export default function ProfessorCourseHome() {
                       <strong>{title}</strong>
                       <span>{detail}</span>
                     </a>
+                  ))}
+                </div>
+              </section>
+            </>
+          ) : (
+            <>
+              <header className="course-page-title" id="projetos">
+                <p>PARTICIPAÇÃO COMUNITÁRIA · TECNOLOGIA E EDUCAÇÃO</p>
+                <h1>Extensão e voluntariado</h1>
+                <div>Iniciativas de inclusão digital, serviço comunitário e colaboração acadêmica</div>
+              </header>
+
+              <section id="voluntariado">
+                <h2>Voluntariado e serviço comunitário</h2>
+                <div className="course-project-grid">
+                  {communityInitiatives.map(({ period, category, title, place, detail }) => (
+                    <article className="course-project-card" key={title}>
+                      <p className="course-project-meta">{period} · {category}</p>
+                      <h3>{title}</h3>
+                      <p className="course-project-place">{place}</p>
+                      <p>{detail}</p>
+                      {title === "Transiarte" && (
+                        <div className="course-project-links">
+                          <span>Contexto acadêmico do PROEJA–Transiarte (as fontes contextualizam o projeto, não a participação individual):</span>
+                          <a href="https://forumeja.org.br/df/transiarte-proeja/" target="_blank" rel="noreferrer">Fórum EJA DF</a>
+                          <a href="https://repositorio.unb.br/bitstream/10482/39773/1/CAPITULO_ConstrucaoPROEJA-Transiarte.pdf" target="_blank" rel="noreferrer">Capítulo no repositório da UnB</a>
+                        </div>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </section>
+
+              <section id="projetos-academicos">
+                <h2>Projetos acadêmicos</h2>
+                <div className="course-project-grid">
+                  {academicProjects.map(({ period, category, title, place, detail }) => (
+                    <article className="course-project-card" key={title}>
+                      <p className="course-project-meta">{period} · {category}</p>
+                      <h3>{title}</h3>
+                      <p className="course-project-place">{place}</p>
+                      <p>{detail}</p>
+                    </article>
                   ))}
                 </div>
               </section>
