@@ -11,6 +11,22 @@ const disciplines = [
   "Gestão de TI",
 ];
 
+const ltp1Topics = [
+  { title: "Fundamentos e ambiente Java", detail: "JDK, JRE, JVM, IDE e primeiro programa." },
+  { title: "Elementos da linguagem", detail: "Comentários, variáveis, tipos primitivos, String, operadores, entrada e saída." },
+  { title: "Estruturas de controle", detail: "Decisões, laços de repetição e controle do fluxo com break e continue." },
+  { title: "Programação orientada a objetos", detail: "Classes, objetos, atributos, métodos, membros estáticos, construtores, encapsulamento, herança e polimorfismo." },
+  { title: "Estruturas de dados e abstrações", detail: "Vetores, coleções (List, Set, Map), StringBuilder/StringBuffer, classes abstratas e interfaces." },
+];
+
+const ltp1Resources = [
+  { title: "Slides das aulas", detail: "Apresentações da disciplina", href: "https://docs.google.com/presentation/d/1kn5jDIV1z3z1ijyKAqjVhIdoWdUSwZreqJeT2o863DM/edit?usp=sharing" },
+  { title: "Material teórico", detail: "Módulo 1 — Fundamentos da Programação com Java", href: "https://github.com/profmatheusrosa/ETB-LTP1/blob/main/teoria/modulo1/modulo1.md" },
+  { title: "Exercícios", detail: "12 listas, da entrada e saída a interfaces", href: "https://github.com/profmatheusrosa/ETB-LTP1/tree/main/exercicios" },
+  { title: "Projetos práticos", detail: "Propostas A1, A2 e A3 com complexidade progressiva", href: "https://github.com/profmatheusrosa/ETB-LTP1/tree/main/projetos" },
+  { title: "Repositório da disciplina", detail: "Orientações e conteúdos publicados no GitHub", href: "https://github.com/profmatheusrosa/ETB-LTP1" },
+];
+
 const experiences = [
   { period: "2019 — atual", title: "Professor de Tecnologia da Informação", place: "Escola Técnica de Brasília" },
   { period: "2016 — 2026", title: "Analista de TI", place: "Universidade de Brasília" },
@@ -52,9 +68,17 @@ export default function ProfessorCourseHome() {
   const visibleGroup = menuGroups.find(({ view }) => view === activeView)!;
 
   useEffect(() => {
-    const syncViewWithHash = () => setActiveView(viewForHash(window.location.hash));
+    const scrollToHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (id) document.getElementById(id)?.scrollIntoView({ block: "start" });
+    };
+    const syncViewWithHash = () => {
+      setActiveView(viewForHash(window.location.hash));
+      window.setTimeout(() => window.requestAnimationFrame(scrollToHash), 0);
+    };
     window.addEventListener("hashchange", syncViewWithHash);
     window.addEventListener("popstate", syncViewWithHash);
+    window.setTimeout(scrollToHash, 0);
     return () => {
       window.removeEventListener("hashchange", syncViewWithHash);
       window.removeEventListener("popstate", syncViewWithHash);
@@ -183,21 +207,44 @@ export default function ProfessorCourseHome() {
             <>
               <header className="course-page-title" id="disciplinas">
                 <p>ENSINO · ESCOLA TÉCNICA DE BRASÍLIA</p>
-                <h1>Disciplinas</h1>
-                <div>Disciplinas ministradas e materiais de ensino</div>
+                <h1>Disciplinas e materiais</h1>
+                <div>Conteúdos, práticas e recursos de ensino</div>
               </header>
 
               <section id="ensino">
                 <h2>Disciplinas ministradas</h2>
-                <p>Disciplinas ministradas na Escola Técnica de Brasília:</p>
-                <ul className="course-discipline-list">{disciplines.map((discipline) => <li key={discipline}>{discipline}</li>)}</ul>
-                <p className="course-note"><strong>Abordagem:</strong> integração entre fundamentos teóricos e atividades práticas.</p>
+                <article className="course-featured-class">
+                  <p className="course-class-kicker">ESCOLA TÉCNICA DE BRASÍLIA · LTP1</p>
+                  <h3>Linguagens e Técnicas de Programação 1</h3>
+                  <p className="course-class-summary">Introdução à programação com Java, partindo dos fundamentos da linguagem e avançando para práticas de orientação a objetos e desenvolvimento de pequenos projetos.</p>
+                  <div className="course-topic-grid">
+                    {ltp1Topics.map(({ title, detail }, index) => (
+                      <article className="course-topic-card" key={title}>
+                        <span>{String(index + 1).padStart(2, "0")}</span>
+                        <h4>{title}</h4>
+                        <p>{detail}</p>
+                      </article>
+                    ))}
+                  </div>
+                  <p className="course-note"><strong>Prática:</strong> o repositório reúne exercícios em sequência — de entrada e saída, condicionais e repetição até classes, métodos, herança, polimorfismo, classes abstratas e interfaces. Os projetos A1–A3 retomam os conceitos em propostas práticas, incluindo orientação a objetos, coleções e exceções personalizadas.</p>
+                </article>
+
+                <h3 className="course-other-title">Outras disciplinas</h3>
+                <ul className="course-other-disciplines">{disciplines.map((discipline) => <li key={discipline}>{discipline}</li>)}</ul>
               </section>
 
               <section id="materiais">
                 <h2>Materiais de ensino</h2>
-                <p>Esta seção está reservada para materiais relacionados às disciplinas, como ementas, roteiros de atividades, exercícios e projetos.</p>
-                <p className="course-note"><strong>Em preparação:</strong> os arquivos serão incluídos quando estiverem disponíveis para compartilhamento.</p>
+                <p>Os links abaixo apontam para os materiais públicos de LTP1. A organização desta página resume os conteúdos do repositório ETB-LTP1; consulte os próprios arquivos para instruções e versões integrais.</p>
+                <div className="course-resource-grid">
+                  {ltp1Resources.map(({ title, detail, href }) => (
+                    <a className="course-resource-card" href={href} key={title} target="_blank" rel="noreferrer">
+                      <span className="course-resource-arrow" aria-hidden="true">↗</span>
+                      <strong>{title}</strong>
+                      <span>{detail}</span>
+                    </a>
+                  ))}
+                </div>
               </section>
             </>
           )}
